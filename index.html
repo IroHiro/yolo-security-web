@@ -35,10 +35,15 @@
             video.srcObject = stream;
 
             // 2. Load the Model
+            // NEW MOBILE-FRIENDLY LINE:
             const session = await ort.InferenceSession.create('./yolo26n.onnx', {
-                executionProviders: ['webgpu', 'wasm']
+                executionProviders: ['wasm'], // WASM works on 99% of phones
+                graphOptimizationLevel: 'all'
             });
 
+            //const session = await ort.InferenceSession.create('./yolo26n.onnx', {
+           //     executionProviders: ['webgpu', 'wasm']
+            //});
             // 3. Start the continuous detection loop
             renderFrame(session);
         }
